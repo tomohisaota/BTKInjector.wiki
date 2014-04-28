@@ -1,0 +1,1 @@
+Lang : [En](Home) | [Ja]
