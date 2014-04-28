@@ -1,1 +1,1 @@
-Lang : [En](./Home) | [Ja]
+Lang : [En](../Home) | Ja
