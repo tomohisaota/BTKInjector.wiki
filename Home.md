@@ -1,4 +1,4 @@
-Lang : En | [Ja](Home.ja)
+Lang : EN | [JA](ホーム.ja)
 
 ***
 
