@@ -20,9 +20,7 @@ Let's say you have ProtocolA and ProtocolB depending each other. You can write p
                 }];
  [mInjector bindProtocol:@protocol(ProtocolB)
                 toProviderBlock:^id(id<BTKInjector> i) {
-                    ProtocolBImpl *o = [ProtocolBImpl new];
-                    o.protocolA = [i proxyFor:@protocol(ProtocolA)];
-                    return o;
+                    return [[ProtocolBImpl alloc]initWithProtocolA:[i proxyFor:@protocol(ProtocolA)]];
                 }];
 ```
 It is hard to build those object because of chicken or egg problem. But BTKInjector solves the problem by injecting lazy loading proxy object. Injected proxy does not load dependency until necessary, but acts just like instance.
