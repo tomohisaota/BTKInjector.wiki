@@ -6,19 +6,22 @@ English | [日本語](ホーム)
 If you're familir with DI, you may think that DI container will create object, and inject dependencies. BTKInjector does not do either of them. Instead, BTKInjector helps you create object with dependencies.
 
 ## Proxy -> Provider -> Instance
-Let's say you have Protocol1 and Protocol2 depending each other. You can write provider block as follow.
+![Diagram](https://raw.githubusercontent.com/tomohisaota/BTKInjector/develop/Documents/diagram.png)
+
+Let's say you have ProtocolA and ProtocolB depending each other. You can write provider block as follow.
 
 ```objc:Example
- [mInjector bindProtocol:@protocol(Protocol1)
+ [mInjector bindProtocol:@protocol(ProtocolA)
                 toProviderBlock:^id(id<BTKInjector> i) {
-                    Protocol1Impl *o = [Protocol1Impl new];
-                    o.protocol2 = [i proxyFor:@protocol(Protocol2)];
+                    ProtocolAImpl *o = [ProtocolAImpl new];
+                    o.protocolB = [i proxyFor:@protocol(ProtocolB)];
+                    o.protocolC = [i proxyFor:@protocol(ProtocolC)];
                     return o;
                 }];
- [mInjector bindProtocol:@protocol(Protocol2)
+ [mInjector bindProtocol:@protocol(ProtocolB)
                 toProviderBlock:^id(id<BTKInjector> i) {
-                    Protocol2Impl *o = [Protocol2Impl new];
-                    o.protocol1 = [i proxyFor:@protocol(Protocol1)];
+                    ProtocolBImpl *o = [ProtocolBImpl new];
+                    o.protocolA = [i proxyFor:@protocol(ProtocolA)];
                     return o;
                 }];
 ```
